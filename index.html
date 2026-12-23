@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Miranda Libras Voice</title><meta name="description" content="Conversa acessível com língua de sinais, voz e legenda grande. Instalável no PC e no celular."><meta name="theme-color" content="#07111f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Libras Voice"><meta name="mobile-web-app-capable" content="yes"><link rel="stylesheet" href="styles.css"></head>
+<body><a class="skip" href="#conteudo">Pular para o conteúdo</a><header><h1>🤟 Miranda Libras Voice</h1><p>Protótipo por Mirandadeveloper • v0.7.0 • instalável no PC e no celular</p><p class="warn">Cada país tem sua língua de sinais. Não traduz sinal completo ainda: reconhecimento completo depende de dataset e modelo por língua, validados com a comunidade surda. Frases cadastradas já traduzem e falam no idioma destino, com legenda grande ao vivo nos dois idiomas.</p><nav class="topnav" aria-label="Atalhos do painel"><a href="#guideCard">Guia</a><a href="#personalizar">Personalizar</a><a href="#captionCard">Legenda</a><a href="#cameraCard">Câmera</a><a href="#frasesCard">Frases</a></nav></header>
+<main id="conteudo">
+<section class="card guide-card" id="guideCard" aria-labelledby="guideTitle"><p class="eyebrow">Primeiro uso, sem complicação</p>
+<h2 id="guideTitle" tabindex="-1">Guia passo a passo</h2><p id="guideText"></p>
+<p id="guideProgress" role="status" aria-live="polite"></p><progress id="guideBar" value="1" max="7" aria-label="Progresso do guia"></progress>
+<ol id="guideDots" class="guide-dots" aria-label="Passos do guia"><li>Instalar</li><li>Idiomas</li><li>Webcam</li><li>Luz</li><li>Enquadramento</li><li>Teste</li><li>Conversar</li></ol>
+<div class="row"><button id="guidePrev">Voltar</button><button id="guideNext">Próximo passo</button><button id="guideSkip" class="secondary">Pular guia</button></div>
+<details><summary>Checklist rápido da webcam</summary><ul class="checklist"><li>Webcam na altura dos olhos, bem na frente, a cerca de um braço de distância.</li><li>Luz suave na frente do rosto, sem janela forte atrás.</li><li>Rosto, ombros e duas mãos dentro da moldura, com espaço dos lados.</li><li>Fundo simples e aparelho apoiado, sem tremer.</li></ul></details></section>
+<button id="guideReopen" class="secondary" hidden>Reabrir guia de primeiro uso</button>
+<section class="card" id="personalizar"><h2>Personalizar do seu jeito</h2><p>Tema, legenda e voz ficam salvos neste aparelho.</p>
+<label>Tema do painel <select id="themeSelect"><option value="azul">Azul Miranda</option><option value="noite">Noite</option><option value="claro">Claro</option><option value="contraste">Alto contraste</option></select></label>
+<label>Tamanho da legenda <span id="captionSizeValue">100%</span> <input type="range" id="captionSize" min="0.8" max="1.6" step="0.1" value="1" aria-label="Tamanho da legenda"></label>
+<label><input type="checkbox" id="reduceMotion"> Reduzir efeitos e movimentos</label>
+<div class="row"><button id="resetPrefs" class="secondary">Voltar ao padrão</button></div><p id="prefsStatus" role="status"></p></section>
+<section class="card" id="installCard"><h2>Instalar neste aparelho</h2>
+<p>Instale para abrir como aplicativo na tela inicial ou na área de trabalho, conversar em casa e usar frases, legenda e voz mesmo sem internet depois da primeira abertura. Câmera e voz continuam pedindo permissão do aparelho.</p>
+<div class="row"><button id="installBtn" hidden>Instalar Miranda Libras Voice</button><button id="installHelpBtn">Como instalar</button></div>
+<p id="installStatus" role="status">Se o botão Instalar não aparecer, siga as instruções do seu aparelho abaixo.</p>
+<details id="installHelp"><summary>Instruções por aparelho</summary>
+<ul>
+<li><strong>Windows (Chrome ou Edge):</strong> abra o site, toque em Instalar ou no ícone de instalar na barra de endereço, confirme. O app fica no menu Iniciar e na área de trabalho.</li>
+<li><strong>macOS (Chrome ou Edge):</strong> abra o site, menu do navegador, Salvar e compartilhar ou Instalar página como app, confirme. No Safari, Compartilhar, Adicionar ao Dock.</li>
+<li><strong>Android (Chrome):</strong> abra o site, toque em Instalar ou menu ⋮, Instalar app ou Adicionar à tela inicial, confirme.</li>
+<li><strong>iPhone/iPad (Safari):</strong> abra o site no Safari, toque em Compartilhar, Adicionar à Tela de Início, Adicionar. No iPhone o botão automático não aparece, é pelo Safari.</li>
+</ul>
+<p>Para instalar e para a câmera, o site precisa estar em HTTPS ou em localhost no próprio PC. Arquivo aberto direto da pasta pode não instalar nem liberar câmera.</p>
+</details></section>
+<section class="card"><h2>1. Língua de sinais e fala</h2>
+<label>Sua língua de sinais <select id="signLang"></select></label>
+<label>Idioma da fala e da legenda destino <select id="lang"></select></label>
+<p id="routeLabel" class="route" role="status"></p><p id="routeNote"></p>
+<p>Exemplo: brasileiro sinaliza em Libras, escolhe fala em inglês, e sai voz e legenda em inglês para o americano, com legenda de origem em português.</p></section>
+<section class="card caption-card" id="captionCard"><h2>Legenda grande ao vivo</h2>
+<p id="captionRoute" class="route"></p>
+<p id="captionDestLabel" class="caption-label"></p>
+<div id="captionDest" class="caption-dest" aria-live="polite">Olá</div>
+<p id="captionOriginLabel" class="caption-label"></p>
+<div id="captionOrigin" class="caption-origin" aria-live="polite">Olá</div>
+<p id="captionStatus" role="status"></p>
+<label><input type="checkbox" id="showCaptions" checked> Mostrar legenda grande junto com a voz</label></section>
+<section class="card" id="cameraCard"><h2>Câmera e gestos</h2><div class="camera-wrap"><video id="cam" autoplay playsinline muted aria-label="Imagem da sua webcam"></video><div class="framing" aria-hidden="true"><span>Rosto, ombros e mãos dentro da moldura</span></div></div><canvas id="overlay"></canvas>
+<p class="hint">Posicione a webcam na altura dos olhos, luz suave na frente e deixe espaço dos lados para sinalizar.</p>
+<div class="row"><button id="startCam">Ligar câmera</button><button id="stopCam">Desligar</button><label><input type="checkbox" id="autoSpeak" checked> Falar ao reconhecer</label></div>
+<p id="gestureStatus" role="status">Câmera desligada. Frases rápidas funcionam sem câmera.</p>
+<ul class="gestures"><li>✊ Punho fechado: Preciso de ajuda</li><li>🖐 Mão aberta: Olá</li><li>☝️ Um dedo: Sim</li><li>✌️ Dois dedos: Obrigado</li><li>🤟 Três dedos: Eu te amo</li></ul>
+<p>Gestos acima são teste básico, não são Libras, ASL ou outra língua de sinais completa.</p></section>
+<section class="card"><h2>Voz</h2><label>Voz do aparelho <select id="voice"></select></label><label>Velocidade da voz <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="1"></label><label>Tom da voz <input type="range" id="pitch" min="0.5" max="1.5" step="0.1" value="1"></label><button id="testVoice">Testar voz e legenda</button><p>Qualidade depende das vozes instaladas no aparelho. Vozes naturais/premium são priorizadas.</p></section>
+<section class="card"><h2>Montar frase</h2><div id="tokens" class="grid"></div><label>Editor de frase <textarea id="editor" rows="3" placeholder="Toque nos sinais ou escreva"></textarea></label><div class="row"><button id="speakEditor">Falar frase</button><button id="clearEditor">Limpar</button><button id="backToken">Apagar último</button></div></section>
+<section class="card" id="frasesCard"><h2>Frases rápidas</h2><div id="phrases" class="grid"></div>
+<label>Escrever frase <input id="custom" placeholder="Digite para falar"></label><button id="speakCustom">Falar em voz alta</button></section>
+<section class="card big"><h2>Texto grande</h2><div id="bigText" aria-live="polite">Olá</div>
+<label>Ouvinte digita aqui <input id="listener" placeholder="Resposta para a pessoa surda ler"></label><button id="showListener">Mostrar grande</button></section>
+<section class="card"><h2>Aprendizado com seu consentimento</h2>
+<p>Privacidade clara: o sistema <strong>não guarda vídeo, foto nem rosto</strong>. Só salva, neste aparelho, números normalizados dos pontos da mão, o significado que você confirmar e a língua de sinais escolhida. Nada é enviado para servidor. Exportar só acontece se você tocar no botão.</p>
+<label><input type="checkbox" id="learningConsent"> Permito salvar exemplos neste aparelho para o sistema aprender comigo</label>
+<p id="learningStatus" role="status"></p><p id="learningMetrics"></p>
+<div class="row"><button id="confirmSign">Confirmar: ele acertou</button></div>
+<label>Corrigir para <select id="correctLabel"></select></label>
+<label>Ou escrever outro significado <input id="customLabel" placeholder="Ex.: água"></label>
+<div class="row"><button id="correctSign">Corrigir e ensinar</button><button id="exportLearning">Exportar dataset</button><label>Importar dataset <input type="file" id="importLearning" accept="application/json"></label><button id="deleteLearning">Apagar dados de aprendizado</button></div>
+<p>O classificador local aprende por exemplos parecidos. Poucos exemplos geram erro; confirme e corrija para melhorar. Isso não transforma o protótipo em tradução completa de Libras ou outra língua de sinais.</p></section>
+<section class="card" id="cloudCard"><h2>Conta e nuvem opcional</h2>
+<p id="cloudStatus" role="status">Conta e nuvem desligadas neste aparelho. O uso local continua sem login.</p>
+<p>Quando o Supabase for configurado e revisado, login servira para sincronizar preferencias e, somente com consentimento separado, landmarks normalizados e frases confirmadas. Sem video, foto, rosto, audio ou localizacao. Compartilhar exemplo anonimizado para aprendizagem coletiva sera outra autorizacao, desligada por padrao.</p>
+<div class="row"><button id="cloudLogin" disabled>Entrar na conta</button><button id="cloudConsent" disabled>Revisar consentimentos</button></div>
+<p>Sem configuracao valida, estes botoes ficam desativados e nada e enviado.</p></section>
+<section class="card"><h2>Histórico</h2><ul id="history"></ul><button id="clearHistory">Limpar histórico</button></section>
+</main><footer>Autor: Allan Miranda, Mirandadeveloper • Magé, RJ • Processamento local, vídeo não é enviado.</footer>
+<script src="supabase-client.js"></script><script src="app.js"></script></body></html>
