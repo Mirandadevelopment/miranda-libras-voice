@@ -1,0 +1,27 @@
+name: Importar projeto
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair testar e publicar
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/import
+          unzip -q miranda-libras-voice.zip -d /tmp/import
+          shopt -s dotglob nullglob
+          entries=(/tmp/import/*)
+          if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then src="${entries[0]}"; else src=/tmp/import; fi
+          rm -rf "$src/.git" "$src/__MACOSX"
+          cp -a "$src"/. .
+          rm -f miranda-libras-voice.zip .github/workflows/import.yml
+          if grep -RInE 'AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-proj-[A-Za-z0-9_-]{20,}|BEGIN [A-Z ]*PRIVATE KEY' --exclude-dir=.git .; then echo 'Possivel segredo encontrado'; exit 1; fi
+          node tests/test_app.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'feat: publicar Miranda Libras Voice v0.7.0'
+          git push
